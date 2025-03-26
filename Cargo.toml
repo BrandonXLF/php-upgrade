@@ -1,0 +1,14 @@
+[package]
+name = "php-upgrade"
+description = "Upgrade and manage PHP version-specific packages with a single command."
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Brandon Fowler"]
+
+[dependencies]
+clap = { version = "4.5.32", features = ["derive"] }
+color-print = "0.3.7"
+reqwest = { version = "0.12.15", features = ["blocking", "json"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
