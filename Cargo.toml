@@ -7,7 +7,7 @@ license = "MIT"
 authors = ["Brandon Fowler"]
 
 [dependencies]
-clap = { version = "4.5.32", features = ["derive", "wrap_help"] }
+clap = { version = "4.5.35", features = ["derive", "wrap_help"] }
 color-print = "0.3.7"
 reqwest = { version = "0.12.15", features = ["blocking", "json"] }
 serde = { version = "1.0.219", features = ["derive"] }
