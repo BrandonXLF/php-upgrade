@@ -1,9 +1,4 @@
-use std::{
-    fs,
-    io::{Write, stderr, stdout},
-    path::Path,
-    process::Command,
-};
+use std::{fs, path::Path, process::Command};
 
 use crate::io::print_items;
 
@@ -29,10 +24,11 @@ fn diff_type(
         return Ok(true);
     }
 
-    let output = Command::new("diff").arg(old_ini).arg(new_ini).output()?;
-
-    stdout().write_all(&output.stdout)?;
-    stderr().write_all(&output.stderr)?;
+    Command::new("diff")
+        .arg("--color")
+        .arg(old_ini)
+        .arg(new_ini)
+        .status()?;
 
     Ok(true)
 }
