@@ -87,7 +87,7 @@ fn purge(args: PurgeArgs) -> Result<(), Box<dyn std::error::Error>> {
 fn ini_diff(args: IniDiffArgs) -> Result<(), Box<dyn std::error::Error>> {
     let from_version = match args.from {
         Some(version) => Some(version),
-        None => get_version("compare against", FallbackVersion::None)?,
+        None => get_version("compare from", FallbackVersion::None)?,
     }
     .ok_or("No diff from version given.")?;
 

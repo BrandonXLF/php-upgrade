@@ -82,7 +82,7 @@ pub struct PurgeArgs {
 /// Show the difference between the php.ini files of two PHP versions
 #[derive(Args, Debug)]
 pub struct IniDiffArgs {
-    /// The PHP version to compare against
+    /// The PHP version to compare from
     #[arg(value_name = "FROM_VER")]
     pub from: Option<String>,
 
