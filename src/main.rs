@@ -63,7 +63,7 @@ fn upgrade(args: UpgradeArgs) -> Result<(), Box<dyn std::error::Error>> {
     }
 
     install_packages(&to_install)?;
-    println!("Installed new packages, you may update your webserver configuration now.");
+    println!("\nInstalled new packages, you may update your webserver configuration now.");
 
     if !get_global_args().non_interactive && !read_boolean("Would you like to see .ini diffs?")? {
         return Ok(());
