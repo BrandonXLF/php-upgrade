@@ -8,7 +8,7 @@ const EXAMPLE_USAGE: &str = cstr!(
   php-upgrade purge 8.3"
 );
 
-/// Upgrade all PHP packages and modules at once
+/// Upgrade and manage PHP version-specific packages with ease
 #[derive(Parser, Debug)]
 #[command(
     version,

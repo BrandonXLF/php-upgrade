@@ -1,6 +1,6 @@
 [package]
 name = "php-upgrade"
-description = "Upgrade and manage PHP version-specific packages with a single command."
+description = "Upgrade and manage PHP version-specific packages with ease"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
