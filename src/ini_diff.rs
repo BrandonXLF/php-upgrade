@@ -6,12 +6,12 @@ fn diff_type(
     folder: &str,
     from_version: &str,
     to_version: &str,
-) -> Result<bool, Box<dyn std::error::Error>> {
+) -> Result<Option<()>, Box<dyn std::error::Error>> {
     let old_ini = format!("/etc/php/{}/{}/php.ini", from_version, folder);
     let old_exists = Path::new(&old_ini).exists();
 
     if !old_exists {
-        return Ok(false);
+        return Ok(None);
     }
 
     println!("\nphp.ini diff for {}:", folder);
@@ -21,7 +21,7 @@ fn diff_type(
 
     if !new_exists {
         println!("REMOVED");
-        return Ok(true);
+        return Ok(Some(()));
     }
 
     Command::new("diff")
@@ -30,24 +30,35 @@ fn diff_type(
         .arg(new_ini)
         .status()?;
 
-    Ok(true)
+    Ok(Some(()))
 }
 
 pub fn show_ini_diff(
     from_version: &str,
     to_version: &str,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let paths = fs::read_dir(format!("/etc/php/{}", from_version)).unwrap();
-    let mut shown = Vec::new();
+    let paths = fs::read_dir(format!("/etc/php/{}", from_version)).map_err(|_| {
+        format!(
+            "Could not find /etc/php/{} to show ini diffs.",
+            from_version
+        )
+    })?;
 
-    for path in paths {
-        let file_name = path.unwrap().file_name();
-        let folder = file_name.to_string_lossy().to_string();
+    let shown: Vec<String> = paths
+        .filter_map(|res| {
+            let folder = res
+                .map_err(|e| println!("Could not read directory entry: {}", e))
+                .ok()?
+                .file_name()
+                .to_string_lossy()
+                .to_string();
 
-        if diff_type(&folder, from_version, to_version)? {
-            shown.push(folder);
-        }
-    }
+            diff_type(&folder, from_version, to_version)
+                .map_err(|_| println!("Could not run diff for {}", folder))
+                .ok()?
+                .map(|_| folder)
+        })
+        .collect();
 
     print!("\nShowed diff files for: ");
     print_items(shown);
