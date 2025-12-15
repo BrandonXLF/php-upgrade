@@ -6,20 +6,20 @@ CLI tool/script to upgrade and manage PHP version-specific APT packages with eas
 
 ### Package Management
 
-Convenient wrapper functions around the `apt` and `dkpg` family of commands.
+`php-upgrade` provides convenient wrapper functions around the `apt` and `dkpg` family of commands.
 
-* `upgrade` - Upgrade all PHP packages for a specific version
-* `purge` - Purge all PHP packages for a specific version
-* `list-packages` - List all installed packages for a specific PHP version
+* `php-upgrade` - Upgrade all PHP packages for a specific version
+* `php-upgrade purge` - Purge all PHP packages for a specific version
+* `php-upgrade list-packages` - List all installed packages for a specific PHP version
 
 ### Configuration Management
 
-* `ini-diff` - Compare php.ini files for installed versions
+* `php-upgrade ini-diff` - Compare php.ini files for installed versions
 
 ### Version Retrieval
 
-* `latest-ver` - Get the version number of the latest PHP release
-* `installed-ver` - Get the currently installed PHP version number
+* `php-upgrade latest-ver` - Get the version number of the latest PHP release
+* `php-upgrade installed-ver` - Get the currently installed PHP version number
 
 ## Installation
 
