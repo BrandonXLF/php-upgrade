@@ -59,7 +59,7 @@ pub enum ProgramCommands {
     InstalledVer(InstalledVersionArgs),
 }
 
-/// Upgrade PHP packages.
+/// Upgrade all PHP packages for a specific version
 #[derive(Args, Debug)]
 #[command(next_help_heading = "Upgrade Options")] // For top-level command
 pub struct UpgradeArgs {
@@ -72,7 +72,7 @@ pub struct UpgradeArgs {
     pub to: Option<String>,
 }
 
-/// Purge all PHP packages for a given version
+/// Purge all PHP packages for a specific version
 #[derive(Args, Debug)]
 pub struct PurgeArgs {
     /// The version to purge all packages for
@@ -91,17 +91,17 @@ pub struct IniDiffArgs {
     pub to: Option<String>,
 }
 
-/// List installed packages specific to a PHP version
+/// List all installed packages for a specific PHP version
 #[derive(Args, Debug)]
 pub struct ListPackagesArgs {
     /// The version to list packages for. Defaults to the installed version
     pub version: Option<String>,
 }
 
-/// Get the minor version of the latest available PHP version
+/// Get the version number of the latest PHP release
 #[derive(Args, Debug)]
 pub struct LatestVersionArgs {}
 
-/// Get the minor version of the current CLI PHP version
+/// Get the currently installed PHP version number
 #[derive(Args, Debug)]
 pub struct InstalledVersionArgs {}
