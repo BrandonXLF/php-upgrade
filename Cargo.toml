@@ -1,10 +1,12 @@
 [package]
 name = "php-upgrade"
-description = "Upgrade and manage PHP version-specific packages with ease"
+description = "CLI tool/script to upgrade and manage PHP version-specific APT packages with ease"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
 authors = ["Brandon Fowler"]
+repository = "https://github.com/BrandonXLF/php-upgrade"
+keywords = ["cli", "php", "upgrade", "tool", "apt", "debian"]
 
 [dependencies]
 clap = { version = "4.5.35", features = ["derive", "wrap_help"] }

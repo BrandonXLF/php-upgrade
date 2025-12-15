@@ -1,6 +1,6 @@
 # php-upgrade
 
-Commands/scripts to upgrade and manage PHP version-specific packages with ease.
+CLI tool/script to upgrade and manage PHP version-specific APT packages with ease
 
 ## Features
 
@@ -23,7 +23,7 @@ Convenient wrapper functions around the `apt` and `dkpg` family of commands.
 
 ## Installation
 
-A `.deb` package is provided on the [releases page](https://github.com/BrandonXLF/btd/releases/latest) that can be installed with `sudo apt install ./PACKAGE` on Debian based distros such as Ubuntu.
+A `.deb` package is provided on the [releases page](https://github.com/BrandonXLF/php-upgrade/releases/latest) that can be installed with `sudo apt install ./PACKAGE` on Debian based distros such as Ubuntu.
 
 If you have Rust and Cargo installed ([install Rust](https://www.rust-lang.org/tools/install)), then you can build and install `php-upgrade` with the command `cargo install php-upgrade`.
 
